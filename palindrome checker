@@ -1,0 +1,37 @@
+import java.util.Scanner;
+
+public class PalindromeChecker {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Input from user
+        System.out.print("Enter a string or number: ");
+        String input = sc.nextLine();
+
+        // Convert input to lowercase and remove spaces/punctuation
+        String cleanInput = input.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
+
+        // Check palindrome
+        if (isPalindrome(cleanInput)) {
+            System.out.println(input + " is a Palindrome.");
+        } else {
+            System.out.println(input + " is NOT a Palindrome.");
+        }
+
+        sc.close();
+    }
+
+    // Method to check palindrome
+    public static boolean isPalindrome(String str) {
+        int left = 0, right = str.length() - 1;
+
+        while (left < right) {
+            if (str.charAt(left) != str.charAt(right)) {
+                return false; // mismatch found
+            }
+            left++;
+            right--;
+        }
+        return true; // no mismatches, it's a palindrome
+    }
+}
